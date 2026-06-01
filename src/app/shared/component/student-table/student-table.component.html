@@ -1,0 +1,39 @@
+<mat-card class="mt-5">
+    <div class="card bg-success">
+        <div class="card-body">
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th>SrNo</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Course</th>
+                        <th>Contact</th>
+                        <th>Edit</th>
+                        <th>Delete</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr *ngFor="let stud of studentarry; let i=index">
+                        <td>{{i+1}}</td>
+                        <td>{{stud.name}}</td>
+                        <td>{{stud.email}}</td>
+                        <td>{{stud.course}}</td>
+                        <td>{{stud.contact}}</td>
+                        <td>
+                            <button (click)="onedit(stud)" mat-mini-fab color="primary">
+                                <mat-icon>edit</mat-icon>
+                            </button>
+                        </td>
+                        <td>
+                            <button (click)="onremove(stud.id)" mat-mini-fab color="warn">
+                                <mat-icon>delete</mat-icon>
+                            </button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</mat-card>
